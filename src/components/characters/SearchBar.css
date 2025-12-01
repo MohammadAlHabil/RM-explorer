@@ -1,0 +1,103 @@
+.search-bar {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input-wrapper::before {
+  content: "🔍";
+  position: absolute;
+  left: 1.5rem;
+  font-size: 1.3rem;
+  z-index: 2;
+  opacity: 0.7;
+}
+
+.search-input {
+  width: 100%;
+  padding: 1.25rem 4rem 1.25rem 4rem;
+  font-size: 1.1rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  background: rgba(26, 11, 46, 0.6);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(0, 217, 255, 0.3);
+  border-radius: 50px;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-bright);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.search-input::placeholder {
+  color: var(--text-dim);
+  opacity: 0.6;
+}
+
+.search-input:focus {
+  border-color: var(--portal-green);
+  background: rgba(26, 11, 46, 0.8);
+  box-shadow: 0 0 30px var(--portal-green-glow), 0 8px 25px rgba(0, 0, 0, 0.4),
+    inset 0 0 20px rgba(0, 217, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.search-input:focus::placeholder {
+  opacity: 0.8;
+  color: var(--portal-green);
+}
+
+.clear-button {
+  position: absolute;
+  right: 1.5rem;
+  background: rgba(0, 217, 255, 0.2);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: var(--portal-green);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.clear-button:hover {
+  background: var(--portal-green);
+  color: var(--dark-space);
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 0 15px var(--portal-green-glow);
+}
+
+@media (max-width: 768px) {
+  .search-bar {
+    margin: 0 auto 2rem;
+  }
+
+  .search-input {
+    padding: 1rem 3.5rem 1rem 3.5rem;
+    font-size: 1rem;
+  }
+
+  .search-input-wrapper::before {
+    left: 1.25rem;
+    font-size: 1.1rem;
+  }
+
+  .clear-button {
+    right: 1.25rem;
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+  }
+}

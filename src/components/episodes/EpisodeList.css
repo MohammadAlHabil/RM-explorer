@@ -1,0 +1,128 @@
+.episode-list {
+  margin-top: 3rem;
+}
+
+.episode-list h3 {
+  margin-bottom: 2rem;
+  color: var(--text-bright);
+  font-family: "Orbitron", sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(135deg, var(--portal-green), var(--space-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px var(--portal-green-glow);
+}
+
+.episode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.episode-card {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.3) 0%,
+    rgba(6, 182, 212, 0.3) 100%
+  );
+  backdrop-filter: blur(10px);
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  color: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.episode-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(0, 217, 255, 0.1),
+    transparent
+  );
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+}
+
+.episode-card:hover::before {
+  top: 50%;
+  right: 50%;
+}
+
+.episode-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  border-color: var(--portal-green);
+  box-shadow: 0 0 25px var(--portal-green-glow), 0 12px 30px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.5) 0%,
+    rgba(6, 182, 212, 0.5) 100%
+  );
+}
+
+.episode-code {
+  font-weight: 800;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.95rem;
+  color: var(--portal-green);
+  margin-bottom: 0.75rem;
+  text-shadow: 0 0 10px var(--portal-green-glow);
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+.episode-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-bright);
+  line-height: 1.4;
+  position: relative;
+  z-index: 1;
+}
+
+.episode-air-date {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.episode-list-loading,
+.episode-list-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-dim);
+  font-size: 1.2rem;
+}
+
+.episode-list-loading {
+  color: var(--portal-green);
+  font-family: "Orbitron", sans-serif;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .episode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .episode-list h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+}
